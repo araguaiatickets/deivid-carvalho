@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DJ Deivid Carvalho — Open Format desde 2008</title>
+<meta name="description" content="DJ Deivid Carvalho — Open Format desde 2008. Casamentos, formaturas, aniversários, eventos corporativos, clubes e festivais em Barra do Garças – MT, região e fora do estado.">
+<meta name="theme-color" content="#050505">
+<meta property="og:title" content="DJ Deivid Carvalho — Open Format desde 2008">
+<meta property="og:description" content="18 anos transformando pistas. Booking pelo WhatsApp (66) 99200-4272.">
+<meta property="og:image" content="assets/img/foto-1.webp">
+<link rel="icon" href="assets/img/logo-branca.webp">
+
+<!-- Fontes e scripts servidos pelo próprio site (sem depender de outros servidores) -->
+<link rel="preload" href="fonts/inter-tight-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/archivo-wide.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css?v=2">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="is-locked">
+
+<!--
+  ============================================================
+  ONDE TROCAR OS ARQUIVOS (todos dentro da pasta /assets):
+  - assets/img/logo-branca.webp ... logo branca (fundos escuros)
+  - assets/img/logo-preta.webp .... logo preta (fundos claros)
+  - assets/img/foto-1.webp ........ foto oficial 1 (hero) — PNG/WebP com fundo transparente
+  - assets/img/foto-2.webp ........ foto oficial 2 (3D Stage)
+  - assets/prints/print-1..8.webp .. prints dos vídeos tocando
+  - assets/videos/clip-1..8.mp4 ... trechos curtos (5s, sem som) que tocam no hover
+  - assets/videos/showreel.mp4 .... vídeo com som do botão "Assistir ao live"
+  Os textos dos momentos e a agenda ficam no topo de js/main.js.
+  ============================================================
+-->
+
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"><div class="cursor__dot"><span>VER</span></div></div>
+
+<!-- ============ PRELOADER (00% → 100% + ENTRAR) ============ -->
+<div class="loader" id="loader" aria-label="Carregando">
+  <div class="loader__half loader__half--l"></div>
+  <div class="loader__half loader__half--r"></div>
+  <div class="loader__inner">
+    <img class="loader__logo" src="assets/img/logo-branca.webp" width="800" height="268" alt="DJ Deivid Carvalho">
+    <div class="loader__count"><span id="count">00</span><small>%</small></div>
+    <div class="loader__row"><span>DJ Deivid Carvalho®</span><i></i><span>Desde 2008</span></div>
+  </div>
+  <button class="pill loader__enter" id="enter">Entrar</button>
+  <div class="loader__bar" id="loadbar"></div>
+</div>
+
+<!-- ============ HEADER ============ -->
+<header class="header" id="header">
+  <a class="brand" href="#topo" aria-label="Início">
+    <img src="assets/img/logo-branca.webp" width="800" height="268" alt="DJ Deivid Carvalho">
+    <span class="brand__sep"></span><span class="brand__tag">OPEN FORMAT</span>
+  </a>
+  <div class="header__right">
+    <button class="burger" id="openMenu" aria-label="Abrir menu" aria-expanded="false"><span></span></button>
+    <a class="pill" data-wa href="#" target="_blank" rel="noopener">Peça sua data</a>
+  </div>
+</header>
+
+<aside class="sidebadge" aria-hidden="true"><b>DC.</b><span>Desde 2008</span></aside>
+
+<!-- ============ MENU FULL SCREEN (dividido, como a referência) ============ -->
+<div class="menu" id="menu" aria-hidden="true">
+  <nav class="menu__nav" aria-label="Navegação principal">
+    <a class="menu__link" href="#sobre" data-prev="0"><span><span class="num">01</span>Sobre</span><span class="arr">→</span></a>
+    <a class="menu__link" href="#live" data-prev="1"><span><span class="num">02</span>Live Moments</span><span class="arr">→</span></a>
+    <a class="menu__link" href="#sets" data-prev="2"><span><span class="num">03</span>Sets</span><span class="arr">→</span></a>
+    <a class="menu__link" href="#agenda" data-prev="3"><span><span class="num">04</span>Agenda</span><span class="arr">→</span></a>
+    <a class="menu__link menu__link--book" href="#booking" data-prev="4"><span><span class="num">05</span>Booking</span><span class="arr">→</span></a>
+  </nav>
+  <div class="menu__side">
+    <button class="menu__close" id="closeMenu" aria-label="Fechar menu">✕</button>
+    <div class="menu__card">
+      <div class="media" id="menuMedia">
+        <!-- previews que trocam ao passar o mouse nos links -->
+        <img class="is-on" src="assets/prints/print-2.webp" alt="" loading="lazy" decoding="async">
+        <img src="assets/prints/print-3.webp" alt="" loading="lazy" decoding="async">
+        <img src="assets/prints/print-4.webp" alt="" loading="lazy" decoding="async">
+        <img src="assets/prints/print-6.webp" alt="" loading="lazy" decoding="async">
+        <img src="assets/prints/print-1.webp" alt="" loading="lazy" decoding="async">
+      </div>
+      <p class="menu__card-cap">Desde<br><em>2008</em></p>
+    </div>
+    <div class="menu__info mono">
+      <a data-wa href="#" target="_blank" rel="noopener">(66) 99200-4272</a>
+      <span>Barra do Garças — MT</span>
+    </div>
+  </div>
+</div>
+
+<main id="topo">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" aria-label="Apresentação">
+    <div class="wrap hero__top">
+      <h1 class="hero__title">
+        <span class="ln"><span>18 anos</span></span>
+        <span class="ln"><span>transformando</span></span>
+        <span class="ln"><span class="it">pistas.</span></span>
+      </h1>
+      <div class="hero__meta reveal">
+        <span class="mono">Open Format • Desde 2008 • Barra do Garças &amp; Região</span>
+        <a class="pill" data-wa href="#" target="_blank" rel="noopener">Consultar data <span class="arr">↗</span></a>
+      </div>
+
+      <!-- FOTO OFICIAL 1 (fundo transparente) — troque em assets/img/foto-1.webp -->
+      <div class="hero__photo" id="heroPhoto">
+        <div class="hero__photo-in">
+          <div class="hero__glow"></div>
+          <img src="assets/img/foto-1.webp" width="900" height="1125" alt="DJ Deivid Carvalho de camisa preta e óculos escuros" fetchpriority="high">
+        </div>
+      </div>
+
+      <a class="badge" data-wa href="#" target="_blank" rel="noopener" aria-label="Peça sua data pelo WhatsApp">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><defs><path id="c1" d="M50,50 m-40,0 a40,40 0 1,1 80,0 a40,40 0 1,1 -80,0"/></defs>
+          <text><textPath href="#c1" textLength="246" lengthAdjust="spacing">PEÇA SUA DATA • BOOKING 2026 •</textPath></text></svg>
+        <b>PEÇA<em>sua data</em></b>
+      </a>
+      <a class="arrowcircle" href="#intro" aria-label="Rolar para baixo">↓</a>
+    </div>
+
+    <!-- REEL largo com play + anel de texto (equivalente ao "Watch course trailer") -->
+    <div class="reel" id="reel">
+      <div class="reel__frame" id="reelFrame">
+        <div class="media"><video class="lazyv" data-src="assets/videos/clip-1.mp4" poster="assets/prints/print-1.webp" muted loop playsinline preload="none"></video></div>
+        <div class="media"><video class="lazyv" data-src="assets/videos/clip-4.mp4" poster="assets/prints/print-4.webp" muted loop playsinline preload="none"></video></div>
+        <div class="media"><video class="lazyv" data-src="assets/videos/clip-6.mp4" poster="assets/prints/print-6.webp" muted loop playsinline preload="none"></video></div>
+        <button class="reel__play" id="playReel" data-cursor="PLAY" aria-label="Assistir ao live com som">
+          <svg viewBox="0 0 100 100" aria-hidden="true"><defs><path id="c2" d="M50,50 m-42,0 a42,42 0 1,1 84,0 a42,42 0 1,1 -84,0"/></defs>
+            <text><textPath href="#c2" textLength="258" lengthAdjust="spacing">ASSISTIR AO LIVE • ASSISTIR AO LIVE •</textPath></text></svg>
+          <i>▶</i>
+        </button>
+        <img class="reel__logo" src="assets/img/logo-branca.webp" width="800" height="268" alt="" aria-hidden="true" loading="lazy">
+      </div>
+      <div class="reel__dot" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- ============ INTRO ============ -->
+  <section class="intro" id="intro">
+    <div class="wrap intro__grid">
+      <span class="label">(Intro)</span>
+      <p class="reveal">Open Format sob medida para casamentos, formaturas, eventos corporativos, clubes e festivais. Lançamentos de ponta e hits consagrados, com leitura de pista do primeiro ao último minuto.</p>
+    </div>
+  </section>
+
+  <div class="strip" aria-hidden="true"><div class="marquee__row" data-marquee="1"><span>DJ DEIVID CARVALHO • DESDE 2008 • OPEN FORMAT • CASAMENTOS, FORMATURAS &amp; FESTIVAIS • BOOKING •</span><span>DJ DEIVID CARVALHO • DESDE 2008 • OPEN FORMAT • CASAMENTOS, FORMATURAS &amp; FESTIVAIS • BOOKING •</span></div></div>
+
+  <!-- ============ 4 PILARES + RELEASE (bloco off-white com logo preta) ============ -->
+  <section class="pillars" id="sobre">
+    <div class="wrap pillars__head">
+      <div>
+        <span class="label">(Sobre)</span>
+        <h2 class="pillars__h reveal">Quatro pilares de quem vive a pista desde 2008.</h2>
+      </div>
+      <img src="assets/img/logo-preta.webp" width="1400" height="427" alt="DJ Deivid Carvalho" loading="lazy">
+    </div>
+
+    <div class="tabsband">
+      <div class="wrap">
+        <div class="tabs" role="tablist" id="tabs">
+          <button class="tab is-active" role="tab" aria-selected="true"><span class="num">01</span>Desde 2008 nas Pick-ups</button>
+          <button class="tab" role="tab" aria-selected="false"><span class="num">02</span>Open Format Sob Medida</button>
+          <button class="tab" role="tab" aria-selected="false"><span class="num">03</span>Sociais &amp; Corporativos</button>
+          <button class="tab" role="tab" aria-selected="false"><span class="num">04</span>Experiência de Pista</button>
+          <span class="tabs__ind" id="tabInd"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="pillar-stage" id="pillarStage">
+      <div class="media">
+        <img class="is-on" src="assets/prints/print-2.webp" alt="" loading="lazy" decoding="async">
+        <img src="assets/prints/print-6.webp" alt="" loading="lazy" decoding="async">
+        <img src="assets/prints/print-3.webp" alt="" loading="lazy" decoding="async">
+        <img src="assets/prints/print-7.webp" alt="" loading="lazy" decoding="async">
+      </div>
+      <div class="pillar-stage__txt">
+        <div>
+          <h3 id="pillarTitle">Desde 2008 nas Pick-ups</h3>
+          <p id="pillarText">Quase duas décadas de domínio técnico, pesquisa musical e mixagens avançadas.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- RELEASE OFICIAL (texto completo) -->
+    <div class="release">
+      <div class="wrap release__grid">
+        <aside class="release__side">
+          <span class="label">(Release oficial)</span>
+          <div class="rstat"><b>2008</b><span class="mono">Primeiras pick-ups</span></div>
+          <div class="rstat"><b>18</b><span class="mono">Anos de carreira</span></div>
+          <div class="rstat"><b>MT</b><span class="mono">Barra do Garças, região e fora do estado</span></div>
+        </aside>
+        <article>
+          <p class="release__lead reveal">Com quase duas décadas de trajetória, o DJ Deivid Carvalho consolidou seu nome como uma das maiores referências em entretenimento musical de Barra do Garças (MT), expandindo sua presença para grandes eventos em toda a região e fora do estado. Desde que assumiu as pick-ups em 2008, o que começou como uma paixão impulsionada por amigos rapidamente evoluiu para uma carreira sólida, marcada por domínio técnico de alto nível e uma leitura de pista impecável.</p>
+          <div class="release__cols reveal">
+            <p>Especialista no formato Open Format, Deivid transita com naturalidade entre grandes eventos sociais, casamentos, formaturas e as baladas mais disputadas. Sua principal assinatura é a versatilidade: cada apresentação é desenhada sob medida para refletir a identidade do contratante, combinando lançamentos de ponta com os hits consagrados que ninguém consegue ouvir parado.</p>
+            <p>Movido por uma busca constante por inovação, o artista investe continuamente em pesquisas musicais, tendências globais e aperfeiçoamento técnico em mixagens avançadas. Mais do que tocar músicas, o DJ Deivid Carvalho entrega uma experiência vibrante e contagiante — transformando qualquer pista de dança em um espetáculo memorável do início ao fim.</p>
+          </div>
+          <p class="release__quote reveal">“Mais do que tocar músicas, <em>uma experiência</em> do início ao fim.”</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MARQUEE GIGANTE (2 linhas em sentidos opostos) ============ -->
+  <section class="marquee" aria-hidden="true">
+    <div class="marquee__row" data-marquee="1"><span>DJ Deivid Carvalho <i>—</i> Desde 2008 <i>—</i> Open Format <i>—</i></span><span>DJ Deivid Carvalho <i>—</i> Desde 2008 <i>—</i> Open Format <i>—</i></span></div>
+    <div class="marquee__row marquee__row--b" data-marquee="-1"><span>Casamentos, Formaturas &amp; Festivais <i>—</i> Booking <i>—</i></span><span>Casamentos, Formaturas &amp; Festivais <i>—</i> Booking <i>—</i></span></div>
+  </section>
+
+  <!-- ============ ÍNDICE 01–05 (linhas + card flutuante no hover) ============ -->
+  <section class="index" aria-label="Índice">
+    <div class="wrap">
+      <ul class="index__list" id="indexList">
+        <li class="irow" data-card="A Assinatura|01|#050505|#D4AF37"><a href="#m01"><span class="n">01</span><span class="t">A Assinatura</span><span class="tag">VOCÊ ESTÁ AQUI</span></a></li>
+        <li class="irow" data-card="3D Stage|02|#D4AF37|#050505"><a href="#m02"><span class="n">02</span><span class="t">3D Stage</span></a></li>
+        <li class="irow" data-card="Click Cards|03|#1b1b1b|#D4AF37"><a href="#live"><span class="n">03</span><span class="t">Click Cards — Live Moments</span></a></li>
+        <li class="irow" data-card="Sets &amp; Sonoridade|04|#D4AF37|#050505"><a href="#sets"><span class="n">04</span><span class="t">Sets &amp; Sonoridade</span></a></li>
+        <li class="irow" data-card="Agenda Dezembro|05|#050505|#F4F4F0"><a href="#agenda"><span class="n">05</span><span class="t">Agenda Dezembro</span></a></li>
+      </ul>
+    </div>
+    <div class="floatcard" id="floatcard" aria-hidden="true"><b></b><strong></strong></div>
+  </section>
+
+  <!-- ============ 01 · A ASSINATURA ============ -->
+  <section class="mod m01" id="m01">
+    <span class="mod__side mod__side--l">A ASSINATURA</span>
+    <span class="mod__side mod__side--r">A ASSINATURA</span>
+    <div class="wrap">
+      <span class="mod__num">01 — A ASSINATURA</span>
+      <p class="m01__statement" id="statement">Cada apresentação é desenhada sob medida para refletir a identidade do contratante — lançamentos de ponta e hits consagrados que ninguém consegue ouvir parado.</p>
+
+      <div class="m01__grid">
+        <div class="stat"><span class="mono gold">Início</span><b>2008</b><span>Primeiras pick-ups</span></div>
+        <div class="stat"><span class="mono gold">Carreira</span><b>18</b><span>Anos de pista</span></div>
+        <div class="stat"><span class="mono gold">Formato</span><b>Open</b><span>Format sob medida</span></div>
+        <div class="stat"><span class="mono gold">Base</span><b>MT</b><span>Barra do Garças, região e fora do estado</span></div>
+      </div>
+
+      <div class="m01__events">
+        <div>
+          <span class="label">(Tipos de eventos)</span>
+          <p style="margin-top:14px;max-width:30ch;color:rgba(244,244,240,.7)">Da cerimônia ao after: a mesma leitura de pista em qualquer formato de evento.</p>
+        </div>
+        <ul class="events">
+          <li><span>01</span>Casamentos</li>
+          <li><span>02</span>Formaturas</li>
+          <li><span>03</span>Aniversários</li>
+          <li><span>04</span>Confraternizações</li>
+          <li><span>05</span>Eventos Corporativos</li>
+          <li><span>06</span>Festas Privadas</li>
+          <li><span>07</span>Bares</li>
+          <li><span>08</span>Clubes</li>
+          <li><span>09</span>Festivais</li>
+        </ul>
+      </div>
+      <div class="mod__foot"><span class="mono">01 / 05</span><span><a href="#topo">Anterior</a> &nbsp; <a class="on" href="#m02">Próximo</a></span></div>
+    </div>
+  </section>
+
+  <!-- ============ 02 · 3D STAGE (prisma 3D + foto oficial 2) ============ -->
+  <section class="mod m02" id="m02">
+    <span class="mod__side mod__side--l">3D STAGE</span>
+    <span class="mod__side mod__side--r">3D STAGE</span>
+    <div class="m02__head"><span class="mod__num" style="color:var(--black)">02 — 3D STAGE</span><h2>Mova o mouse.<br>Role a página.</h2></div>
+    <div class="stage" id="stage">
+      <div class="stage__circle"></div>
+      <!-- FOTO OFICIAL 2 — troque em assets/img/foto-2.webp -->
+      <div class="stage__photo" id="stagePhoto"><img src="assets/img/foto-2.webp" width="900" height="1125" alt="DJ Deivid Carvalho posando de óculos escuros e relógio dourado" loading="lazy"></div>
+      <div class="prism-wrap">
+        <div class="prism" id="prism">
+          <div class="prism__face">DEIVID</div>
+          <div class="prism__face">CARVALHO</div>
+          <div class="prism__face">OPEN FORMAT</div>
+          <div class="prism__face">DESDE 2008</div>
+        </div>
+      </div>
+    </div>
+    <div class="mod__foot"><span class="mono">02 / 05</span><span><a href="#m01">Anterior</a> &nbsp; <a class="on" href="#live">Próximo</a></span></div>
+  </section>
+
+  <!-- ============ 03 · CLICK CARDS (Live Moments) ============ -->
+  <section class="mod m03" id="live">
+    <span class="mod__side mod__side--l">LIVE MOMENTS</span>
+    <span class="mod__side mod__side--r">LIVE MOMENTS</span>
+    <div class="m03__head"><span class="mod__num">03 — CLICK CARDS</span><h2>Momentos ao vivo.<br>Clique no card.</h2></div>
+    <div class="cc">
+      <div class="cc__pile" id="ccPile" data-cursor="ABRIR"></div>
+      <div class="cc__enter" id="ccEnter" aria-hidden="true"><span>E</span><span>N</span><span>T</span><span>R</span><span>A</span><span>R</span></div>
+      <div class="cc__meta">
+        <button class="cc__nav" id="ccPrev" aria-label="Momento anterior">←</button>
+        <span class="mono" id="ccCount">01 / 08</span>
+        <span class="mono gold" id="ccTag">[LIVE // PALCO]</span>
+        <button class="cc__nav" id="ccNext" aria-label="Próximo momento">→</button>
+      </div>
+    </div>
+    <div class="mod__foot"><span class="mono">03 / 05</span><span><a href="#m02">Anterior</a> &nbsp; <a class="on" href="#sets">Próximo</a></span></div>
+  </section>
+
+  <!-- Overlay do card expandido -->
+  <div class="ccx" id="ccx" aria-hidden="true" role="dialog" aria-label="Momento ao vivo">
+    <div class="ccx__frame" id="ccxFrame">
+      <video class="bgv" id="ccxBg" muted loop playsinline></video>
+      <div class="media is-live"><video id="ccxVideo" muted loop playsinline></video></div>
+      <button class="ccx__close" id="ccxClose" aria-label="Fechar">✕</button>
+    </div>
+    <div class="ccx__body">
+      <div class="ccx__facts">
+        <div>Momento<span id="ccxN">01 / 08</span></div>
+        <div>Tipo<span id="ccxType">—</span></div>
+        <div>Formato<span>Open Format</span></div>
+        <hr>
+      </div>
+      <div>
+        <h3 class="ccx__title" id="ccxTitle">—</h3>
+        <p class="ccx__lead" id="ccxText">—</p>
+        <div class="ccx__actions">
+          <a class="pill" data-wa href="#" target="_blank" rel="noopener">Quero isso no meu evento <span class="arr">↗</span></a>
+          <button class="pill pill--white" id="ccxBack">Voltar aos cards</button>
+        </div>
+      </div>
+    </div>
+    <div class="ccx__pager mono"><button id="ccxPrev">← Anterior</button><button id="ccxNext">Próximo →</button></div>
+  </div>
+
+  <!-- ============ 04 · SETS & SONORIDADE (scroll jack) ============ -->
+  <section class="mod m04" id="sets">
+    <div class="jack" id="jack">
+      <div class="jack__sticky">
+        <span class="mod__side mod__side--l">SETS &amp; SONORIDADE</span>
+        <span class="mod__side mod__side--r">SETS &amp; SONORIDADE</span>
+        <div class="jack__media" id="jackMedia">
+          <div class="media"><video class="lazyv" data-src="assets/videos/clip-4.mp4" poster="assets/prints/print-4.webp" muted loop playsinline preload="none"></video></div>
+        </div>
+        <div class="jack__txt" id="jackTxt">
+          <span class="mono">04 — SETS &amp; SONORIDADE</span>
+          <h2>Sets <em>completos</em>,<br>do play ao último hit.</h2>
+          <p>Ouça e assista aos sets do DJ Deivid Carvalho no YouTube e no SoundCloud.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sets">
+      <div class="wrap">
+        <div class="sets__grid">
+          <!-- YOUTUBE -->
+          <article class="setcard">
+            <a class="media media--hover" href="https://youtube.com/@deividcarvalhodasilva?si=6g8EPPbCBz2Thde4" target="_blank" rel="noopener" data-cursor="PLAY">
+              <span class="media__tag">[YOUTUBE // VÍDEOS]</span>
+              <img src="assets/prints/print-1.webp" alt="" loading="lazy">
+              <video data-src="assets/videos/clip-1.mp4" muted loop playsinline preload="none"></video>
+            </a>
+            <div class="setcard__body">
+              <div class="setcard__row"><h3>YouTube</h3><span class="mono gold">@deividcarvalhodasilva</span></div>
+              <p style="color:rgba(244,244,240,.7)">Sets gravados, apresentações ao vivo e momentos de pista.</p>
+              <a class="pill" href="https://youtube.com/@deividcarvalhodasilva?si=6g8EPPbCBz2Thde4" target="_blank" rel="noopener">Assistir no YouTube <span class="arr">↗</span></a>
+            </div>
+          </article>
+          <!-- SOUNDCLOUD -->
+          <article class="setcard">
+            <!-- Player oficial do SoundCloud (funciona quando o site estiver hospedado) -->
+            <iframe title="SoundCloud — DJ Deivid Carvalho" loading="lazy" allow="autoplay"
+              src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/djdeividcarvalho&color=%23d4af37&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&visual=false"></iframe>
+            <a class="media media--hover" href="https://m.soundcloud.com/djdeividcarvalho" target="_blank" rel="noopener" data-cursor="OUVIR">
+              <span class="media__tag">[SOUNDCLOUD // SETS]</span>
+              <img src="assets/prints/print-8.webp" alt="" loading="lazy">
+              <video data-src="assets/videos/clip-8.mp4" muted loop playsinline preload="none"></video>
+            </a>
+            <div class="setcard__body">
+              <div class="setcard__row"><h3>SoundCloud</h3><span class="mono gold">djdeividcarvalho</span></div>
+              <p style="color:rgba(244,244,240,.7)">Sets completos em áudio para ouvir antes de fechar a data.</p>
+              <a class="pill" href="https://m.soundcloud.com/djdeividcarvalho" target="_blank" rel="noopener">Ouvir no SoundCloud <span class="arr">↗</span></a>
+            </div>
+          </article>
+        </div>
+        <div class="sonic">
+          <span>Lançamentos de ponta</span><span>Hits consagrados</span><span>Mixagens avançadas</span><span>Leitura de pista</span><span>Sob medida para o contratante</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 05 · AGENDA DEZEMBRO ============ -->
+  <section class="mod m05" id="agenda">
+    <div class="wrap">
+      <div class="m05__head">
+        <div>
+          <span class="mod__num" style="color:var(--black)">05 — AGENDA</span>
+          <h2>Agenda<br><em id="agendaMes">Dezembro</em></h2>
+        </div>
+        <span class="mono">Atualizada pelo DJ</span>
+      </div>
+      <!-- A lista vem do painel /admin (API /api/agenda). Reserva: AGENDA_RESERVA em js/main.js -->
+      <ul class="agenda" id="agendaList"></ul>
+      <div class="m05__cta">
+        <p style="max-width:36ch;font-size:18px">Sua data ainda pode estar livre. Fale direto com o DJ pelo WhatsApp.</p>
+        <a class="pill pill--dark pill--big" data-wa href="#" target="_blank" rel="noopener">CONSULTAR DISPONIBILIDADE PARA SUA DATA <span class="arr" style="color:var(--gold)">↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ARQUIVO DE PISTA (carrossel) ============ -->
+  <section class="archive" aria-label="Arquivo de pista">
+    <div class="wrap archive__head">
+      <span class="label">(Arquivo de pista)</span>
+      <div class="archive__btns"><button id="trPrev" aria-label="Anterior">←</button><button id="trNext" aria-label="Próximo">→</button></div>
+    </div>
+    <div class="track" id="track" tabindex="0" aria-label="Galeria de momentos"></div>
+  </section>
+</main>
+
+<!-- ============ FOOTER / BOOKING ============ -->
+<footer class="footer" id="booking">
+  <div class="wrap">
+    <span class="mono">(Booking direto)</span>
+    <h2 class="footer__h">Vamos transformar <em>sua pista?</em></h2>
+    <div class="footer__cta">
+      <a class="pill pill--white pill--big" data-wa href="#" target="_blank" rel="noopener">Chamar no WhatsApp <span class="arr">↗</span></a>
+      <a class="pill pill--dark pill--big" href="mailto:deividtbos@gmail.com">deividtbos@gmail.com</a>
+    </div>
+    <div class="footer__grid">
+      <div><span class="label">WhatsApp</span><a data-wa href="#" target="_blank" rel="noopener">(66) 99200-4272</a></div>
+      <div><span class="label">E-mail</span><a href="mailto:deividtbos@gmail.com">deividtbos@gmail.com</a></div>
+      <div><span class="label">Sets</span><a href="https://youtube.com/@deividcarvalhodasilva?si=6g8EPPbCBz2Thde4" target="_blank" rel="noopener">YouTube ↗</a><a href="https://m.soundcloud.com/djdeividcarvalho" target="_blank" rel="noopener">SoundCloud ↗</a></div>
+      <div><span class="label">Base</span><p>Barra do Garças — MT<br>Região e fora do estado</p><p class="mono" style="margin-top:8px">Agora em MT: <span id="clock">--:--</span></p></div>
+    </div>
+    <img class="footer__logo" src="assets/img/logo-preta.webp" width="1400" height="427" alt="DJ Deivid Carvalho" loading="lazy">
+    <div class="footer__bar">
+      <span>DJ Deivid Carvalho®<span class="sep"></span>Open Format desde 2008</span>
+      <a href="#topo">Voltar ao topo ↑</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Botão flutuante discreto de WhatsApp (aparece só no mobile) -->
+<a class="wa-float" data-wa href="#" target="_blank" rel="noopener" aria-label="Chamar no WhatsApp">
+  <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-1-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.3-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.4 1.4 3.6c.2.2 2.4 3.7 5.9 5.2 2.9 1.1 3.5.9 4.1.8.6-.1 1.9-.8 2.2-1.6.3-.8.3-1.4.2-1.6l-.6-.3z"/></svg>
+</a>
+
+<!-- Modal do showreel (vídeo com som) -->
+<div class="modal" id="modal" role="dialog" aria-label="Showreel ao vivo">
+  <span class="mono modal__cap">[LIVE // SHOWREEL]</span>
+  <button class="modal__close" id="closeModal" aria-label="Fechar vídeo">✕</button>
+  <video id="modalVideo" controls playsinline preload="none" src="assets/videos/showreel.mp4"></video>
+</div>
+
+<!-- GSAP + ScrollTrigger + Lenis (pasta /vendor) -->
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
+<script src="vendor/lenis.min.js" defer></script>
+<script src="js/main.js?v=2" defer></script>
+</body>
+</html>

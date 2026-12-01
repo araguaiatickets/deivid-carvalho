@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#050505">
+<title>Painel da agenda — DJ Deivid Carvalho</title>
+<link rel="icon" href="../assets/img/logo-branca.webp">
+<style>
+@font-face{font-family:"Inter Tight";src:url(../fonts/inter-tight-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Inter Tight";src:url(../fonts/inter-tight-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Inter Tight";src:url(../fonts/inter-tight-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Inter Tight";src:url(../fonts/inter-tight-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Archivo";src:url(../fonts/archivo-wide.woff2) format("woff2");font-weight:500 900;font-stretch:50% 200%;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url(../fonts/jetbrains-mono-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+/*
+  VOICE   — o backstage do site: mesma noite preta e dourada, mas calmo e direto.
+  IDEA    — a prancheta de datas do DJ: cada data é um cartão com os eventos do dia.
+  PICTURE — a própria lista de datas, grande, com a data em letra larga.
+  COLOUR  — #050505 fundo, #F4F4F0 texto, #D4AF37 ações.
+  TYPE    — Inter Tight + Archivo expandida nas datas; uma coluna no celular.
+*/
+:root{--black:#050505;--card:#101010;--line:rgba(255,255,255,.12);--paper:#F4F4F0;--muted:rgba(244,244,240,.62);--gold:#D4AF37;--gold-2:#e6c65a;--red:#ff6b5a;--green:#7fd18b}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+body{background:var(--black);color:var(--paper);font:16px/1.5 "Inter Tight",Arial,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.hidden{display:none !important}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+
+.btn{min-height:46px;padding:0 20px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:15px;white-space:nowrap;transition:background .25s,opacity .25s}
+.btn-gold{background:var(--gold);color:var(--black)}.btn-gold:hover{background:var(--gold-2)}
+.btn-line{border:1px solid var(--line)}.btn-line:hover{border-color:var(--gold);color:var(--gold)}
+.btn-ghost{color:var(--muted);min-height:44px;padding:0 10px}.btn-ghost:hover{color:var(--paper)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+
+/* login */
+.login{min-height:100vh;display:grid;place-items:center;padding:24px}
+.login form{width:100%;max-width:380px;display:grid;gap:18px;text-align:center}
+.login img{width:220px;margin:0 auto 6px}
+.login h1{font-weight:500;font-size:26px;letter-spacing:-.02em}
+.login p{color:var(--muted);font-size:15px}
+.field{display:grid;gap:6px;text-align:left}
+.field label{font-size:13px;color:var(--muted)}
+input[type=password],input[type=text],input[type=date],select{
+  width:100%;min-height:48px;padding:0 14px;font-size:16px;background:#0b0b0b;border:1px solid var(--line);border-radius:12px;
+}
+input:focus,select:focus{border-color:var(--gold);outline:none}
+input[type=date]{color-scheme:dark}
+.msg{font-size:14px;min-height:20px}
+.msg.err{color:var(--red)}
+
+/* topo */
+.top{position:sticky;top:0;z-index:5;background:rgba(5,5,5,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
+.top img{height:28px}
+.top nav{display:flex;align-items:center;gap:4px}
+
+.head{padding:34px 0 18px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.head h1{font-weight:500;font-size:clamp(34px,7vw,52px);line-height:1;letter-spacing:-.035em}
+.head h1 em{font-style:italic;font-weight:400;color:var(--gold)}
+.head small{display:block;color:var(--muted);font-size:14px;margin-top:10px}
+.tools{display:flex;gap:10px;flex-wrap:wrap}
+
+.list{display:grid;gap:14px;padding-bottom:130px}
+.empty{border:1px dashed var(--line);border-radius:18px;padding:40px 20px;text-align:center;color:var(--muted)}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:14px}
+.card.past{opacity:.55}
+.card.is-new{border-color:var(--gold)}
+.card__top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.big{font:900 clamp(30px,7vw,40px)/1 "Archivo",Arial Black,sans-serif;font-stretch:125%;letter-spacing:-.01em}
+.big small{display:block;font:500 11px/1 "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+.tag{font:500 11px/1 "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;padding:6px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.evs{display:grid;gap:10px}
+.ev{display:grid;grid-template-columns:minmax(0,1fr) 140px 44px;gap:8px;align-items:center}
+.icon{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);display:grid;place-items:center;color:var(--muted);font-size:18px}
+.icon:hover{color:var(--red);border-color:var(--red)}
+.card__foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.danger{color:var(--red)}
+.confirm{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px}
+
+/* barra de salvar */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:6;background:rgba(5,5,5,.95);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:12px 0 calc(12px + env(safe-area-inset-bottom))}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.state{font-size:14px;color:var(--muted);display:flex;align-items:center;gap:8px}
+.state::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--muted)}
+.state.dirty{color:var(--gold)}.state.dirty::before{background:var(--gold)}
+.state.ok{color:var(--green)}.state.ok::before{background:var(--green)}
+.state.err{color:var(--red)}.state.err::before{background:var(--red)}
+
+@media (max-width:560px){
+  .row2{grid-template-columns:1fr}
+  .ev{grid-template-columns:minmax(0,1fr) 44px}
+  .ev input[list]{grid-column:1;grid-row:2}
+  .ev .icon{grid-column:2;grid-row:1}
+  .top .btn-line span{display:none}
+  .bar .btn{flex:1}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none !important}}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<main class="login" id="login">
+  <form id="loginForm" autocomplete="on">
+    <img src="../assets/img/logo-branca.webp" alt="DJ Deivid Carvalho">
+    <h1>Painel da agenda</h1>
+    <p>Entre com a senha para adicionar, editar ou remover datas do site.</p>
+    <div class="field">
+      <label for="senha">Senha</label>
+      <input id="senha" name="password" type="password" autocomplete="current-password" required>
+    </div>
+    <button class="btn btn-gold" type="submit" id="loginBtn">Entrar</button>
+    <p class="msg" id="loginMsg" role="alert"></p>
+  </form>
+</main>
+
+<!-- EDITOR -->
+<div id="app" class="hidden">
+  <header class="top">
+    <div class="wrap">
+      <img src="../assets/img/logo-branca.webp" alt="DJ Deivid Carvalho">
+      <nav>
+        <a class="btn btn-line" href="/#agenda" target="_blank" rel="noopener">↗ <span>Ver no site</span></a>
+        <button class="btn btn-ghost" id="logout">Sair</button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h1>Sua <em>agenda</em></h1>
+        <small id="summary">Carregando…</small>
+      </div>
+      <div class="tools">
+        <button class="btn btn-line hidden" id="clearPast">Remover datas passadas</button>
+        <button class="btn btn-gold" id="addDate">+ Nova data</button>
+      </div>
+    </div>
+    <div class="list" id="list" aria-live="polite"></div>
+  </div>
+
+  <div class="bar">
+    <div class="wrap">
+      <span class="state" id="state">Tudo salvo</span>
+      <button class="btn btn-gold" id="save" disabled>Salvar agenda</button>
+    </div>
+  </div>
+</div>
+
+<datalist id="periodos"><option value="Dia"><option value="Tarde"><option value="Noite"><option value="Madrugada"></datalist>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const DIAS = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
+const STATUS = { confirmado: 'Confirmado', 'a-confirmar': 'A confirmar', esgotado: 'Data fechada' };
+const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} }, del(k) { try { localStorage.removeItem(k); } catch {} } };
+
+let token = store.get('agenda_token');
+let agenda = [];
+let dirty = false;
+let confirming = -1;
+let newIndex = -1;
+
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+const fmt = iso => { if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return { dm: '--.--', wd: 'Escolha a data' }; const [y, m, d] = iso.split('-').map(Number); return { dm: `${String(d).padStart(2, '0')}.${String(m).padStart(2, '0')}`, wd: `${DIAS[new Date(y, m - 1, d).getDay()]} · ${y}` }; };
+
+async function api(path, opts = {}) {
+  const res = await fetch(path, { ...opts, headers: { 'content-type': 'application/json', ...(token ? { authorization: 'Bearer ' + token } : {}), ...(opts.headers || {}) } });
+  let data = {}; try { data = await res.json(); } catch {}
+  if (!res.ok) { const e = new Error(data.erro || 'Não foi possível conectar. Tente de novo.'); e.status = res.status; throw e; }
+  return data;
+}
+
+/* ---------- login ---------- */
+$('#loginForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const btn = $('#loginBtn'), msg = $('#loginMsg');
+  btn.disabled = true; btn.textContent = 'Entrando…'; msg.textContent = ''; msg.className = 'msg';
+  try {
+    const r = await api('/api/login', { method: 'POST', body: JSON.stringify({ senha: $('#senha').value }) });
+    token = r.token; store.set('agenda_token', token); $('#senha').value = '';
+    await openApp();
+  } catch (err) { msg.textContent = err.message; msg.className = 'msg err'; }
+  btn.disabled = false; btn.textContent = 'Entrar';
+});
+function showLogin(text) {
+  token = null; store.del('agenda_token');
+  $('#app').classList.add('hidden'); $('#login').classList.remove('hidden');
+  if (text) { $('#loginMsg').textContent = text; $('#loginMsg').className = 'msg err'; }
+  $('#senha').focus();
+}
+$('#logout').addEventListener('click', () => {
+  if (dirty) { const st = $('#state'); st.className = 'state err'; st.textContent = 'Salve (ou recarregue a página) antes de sair'; return; }
+  showLogin();
+});
+
+async function openApp() {
+  $('#login').classList.add('hidden'); $('#app').classList.remove('hidden');
+  try {
+    const r = await api('/api/agenda');
+    agenda = r.agenda || []; setDirty(false, r.atualizado ? 'Última atualização: ' + new Date(r.atualizado).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }) : 'Tudo salvo');
+    render();
+  } catch (err) { $('#list').innerHTML = `<div class="empty">${esc(err.message)}</div>`; }
+}
+
+/* ---------- render ---------- */
+function render() {
+  const t = today();
+  const future = agenda.filter(d => d.data >= t).length;
+  const past = agenda.length - future;
+  $('#summary').textContent = agenda.length ? `${future} ${future === 1 ? 'data futura' : 'datas futuras'}${past ? ` · ${past} já ${past === 1 ? 'passou' : 'passaram'}` : ''}` : 'Nenhuma data cadastrada';
+  $('#clearPast').classList.toggle('hidden', !past);
+  if (!agenda.length) { $('#list').innerHTML = '<div class="empty">Nenhuma data ainda. Toque em <b>+ Nova data</b> para começar.</div>'; return; }
+  $('#list').innerHTML = agenda.map((d, i) => {
+    const f = fmt(d.data);
+    const isPast = d.data && d.data < t;
+    return `<article class="card${isPast ? ' past' : ''}${i === newIndex ? ' is-new' : ''}" data-i="${i}">
+      <div class="card__top">
+        <div class="big">${esc(f.dm)}<small>${esc(f.wd)}</small></div>
+        ${isPast ? '<span class="tag">Já passou</span>' : `<span class="tag">${esc(STATUS[d.status] || 'Confirmado')}</span>`}
+      </div>
+      <div class="row2">
+        <div class="field"><label for="d${i}">Data</label><input id="d${i}" type="date" data-f="data" value="${esc(d.data)}"></div>
+        <div class="field"><label for="s${i}">Status no site</label>
+          <select id="s${i}" data-f="status">${Object.entries(STATUS).map(([k, v]) => `<option value="${k}"${d.status === k ? ' selected' : ''}>${v}</option>`).join('')}</select>
+        </div>
+      </div>
+      <div class="evs">
+        ${d.eventos.map((e, j) => `<div class="ev">
+          <input type="text" aria-label="Nome do evento" placeholder="Nome do evento (ex.: Formatura Filinto)" data-f="nome" data-j="${j}" value="${esc(e.nome)}" maxlength="120">
+          <input type="text" list="periodos" aria-label="Período" placeholder="Período (opcional)" data-f="periodo" data-j="${j}" value="${esc(e.periodo)}" maxlength="30">
+          <button class="icon" data-act="delEv" data-j="${j}" aria-label="Remover este evento" title="Remover este evento"${d.eventos.length === 1 ? ' disabled style="visibility:hidden"' : ''}>✕</button>
+        </div>`).join('')}
+      </div>
+      <div class="card__foot">
+        <button class="btn btn-line" data-act="addEv"${d.eventos.length >= 6 ? ' disabled' : ''}>+ Evento no mesmo dia</button>
+        ${confirming === i
+          ? `<span class="confirm">Remover esta data?<button class="btn btn-ghost danger" data-act="delYes">Sim, remover</button><button class="btn btn-ghost" data-act="delNo">Cancelar</button></span>`
+          : `<button class="btn btn-ghost danger" data-act="delAsk">Remover data</button>`}
+      </div>
+    </article>`;
+  }).join('');
+}
+
+/* ---------- edição ---------- */
+$('#list').addEventListener('input', e => {
+  const card = e.target.closest('.card'); if (!card) return;
+  const d = agenda[+card.dataset.i], f = e.target.dataset.f;
+  if (f === 'nome' || f === 'periodo') d.eventos[+e.target.dataset.j][f] = e.target.value;
+  else if (f) d[f] = e.target.value;
+  setDirty(true);
+  if (f === 'data' || f === 'status') {
+    // atualiza só o topo do cartão, sem perder o foco do campo
+    const fm = fmt(d.data), isPast = d.data && d.data < today();
+    card.classList.toggle('past', !!isPast);
+    card.querySelector('.card__top').innerHTML = `<div class="big">${esc(fm.dm)}<small>${esc(fm.wd)}</small></div>` +
+      (isPast ? '<span class="tag">Já passou</span>' : `<span class="tag">${esc(STATUS[d.status] || 'Confirmado')}</span>`);
+  }
+});
+$('#list').addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const i = +b.closest('.card').dataset.i, d = agenda[i];
+  const act = b.dataset.act;
+  if (act === 'addEv') { d.eventos.push({ nome: '', periodo: '' }); setDirty(true); render(); focusLast(i); return; }
+  if (act === 'delEv') { d.eventos.splice(+b.dataset.j, 1); setDirty(true); }
+  if (act === 'delAsk') confirming = i;
+  if (act === 'delNo') confirming = -1;
+  if (act === 'delYes') { agenda.splice(i, 1); confirming = -1; newIndex = -1; setDirty(true); }
+  render();
+});
+function focusLast(i) { const ins = document.querySelectorAll(`.card[data-i="${i}"] input[data-f="nome"]`); ins[ins.length - 1]?.focus(); }
+
+$('#addDate').addEventListener('click', () => {
+  agenda.unshift({ data: '', status: 'confirmado', eventos: [{ nome: '', periodo: '' }] });
+  newIndex = 0; confirming = -1; setDirty(true); render();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  setTimeout(() => $('#d0')?.focus(), 250);
+});
+$('#clearPast').addEventListener('click', () => {
+  const t = today(); agenda = agenda.filter(d => !d.data || d.data >= t); newIndex = -1; setDirty(true); render();
+});
+
+/* ---------- salvar ---------- */
+function setDirty(v, text) {
+  dirty = v;
+  const s = $('#state');
+  s.className = 'state' + (v ? ' dirty' : ' ok');
+  s.textContent = text || (v ? 'Alterações não salvas' : 'Salvo no site ✓');
+  $('#save').disabled = !v;
+}
+$('#save').addEventListener('click', async () => {
+  const btn = $('#save'); btn.disabled = true; btn.textContent = 'Salvando…';
+  try {
+    const r = await api('/api/agenda', { method: 'PUT', body: JSON.stringify({ agenda }) });
+    agenda = r.agenda; newIndex = -1; confirming = -1; render(); setDirty(false);
+  } catch (err) {
+    if (err.status === 401) { showLogin(err.message); }
+    else { const s = $('#state'); s.className = 'state err'; s.textContent = err.message; btn.disabled = false; }
+  }
+  btn.textContent = 'Salvar agenda';
+});
+addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+
+/* ---------- início ---------- */
+if (token) openApp(); else showLogin();
+}
+</script>
+</body>
+</html>

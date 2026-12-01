@@ -1,0 +1,19 @@
+{
+  // Site + painel da agenda do DJ Deivid Carvalho (Cloudflare Workers)
+  "name": "dj-deivid-carvalho",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*", "/admin*"]
+  },
+  "kv_namespaces": [
+    {
+      "binding": "AGENDA_KV",
+      // KV "dj-deivid-carvalho-agenda" na conta marquezzpages
+      "id": "3f13ad64c7ff4ce18f0558b2aa529877"
+    }
+  ],
+  "observability": { "enabled": true }
+}
