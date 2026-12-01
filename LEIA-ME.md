@@ -59,3 +59,20 @@ Trocar a senha desconecta todos os celulares logados.
 Crie um arquivo `.dev.vars` com `ADMIN_PASSWORD="uma-senha-de-teste"` e rode `npx wrangler dev`.
 Abrir o `index.html` direto (sem o Cloudflare) também funciona, mas aí a agenda mostrada é a lista
 reserva `AGENDA_RESERVA` de `public/js/main.js`.
+
+## SEO e anúncios (o que já está pronto)
+
+- Endereço oficial: **https://www.deividcarvalho.com.br**. O domínio sem "www" redireciona para ele (301), e os endereços de teste (`*.workers.dev`) ficam com `noindex`.
+- Título, descrição, Open Graph e Twitter (imagem `assets/img/og-image.jpg`, 1200x630) apontam para o endereço oficial.
+- Dados estruturados (Person + WebSite) em `index.html`.
+- `robots.txt` e `sitemap.xml` prontos. O `/admin` fica fora do Google.
+- A agenda entra no HTML pelo Worker (datas futuras), então o Google lê as datas sem depender de JavaScript.
+- Botões de WhatsApp já têm o link real no HTML (bom para os revisores de anúncio).
+- Cada clique no WhatsApp envia o evento `whatsapp_click` (e `generate_lead` / `Contact` se o Google Tag ou o Meta Pixel estiverem instalados).
+
+### Passos que só você faz
+
+1. **Registro.br**: colocar os DNS do Cloudflare (`cameron.ns.cloudflare.com` e `sreeni.ns.cloudflare.com`) em deividcarvalho.com.br.
+2. **Google Search Console** (search.google.com/search-console): adicionar a propriedade `https://www.deividcarvalho.com.br`, escolher o método "Tag HTML", colar a meta tag no lugar indicado no `index.html` e publicar. Depois enviar o `sitemap.xml`.
+3. **Google Business Profile** (opcional, mas ajuda a aparecer na busca local de Barra do Garças): criar o perfil do DJ como serviço na região.
+4. **Anúncios**: criar a conta do Google Ads e/ou do Meta, pegar o ID (G-XXXX ou pixel) e avisar para eu instalar. Antes de rastrear visitantes, o site precisa de aviso de cookies (LGPD).

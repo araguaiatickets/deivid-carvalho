@@ -50,6 +50,15 @@ const hasGsap = typeof window.gsap !== 'undefined';
 
 // Aponta todos os botões de contratação para o WhatsApp
 $$('[data-wa]').forEach(a => { a.href = WHATSAPP; a.target = '_blank'; a.rel = 'noopener'; });
+// Medição pronta para anúncios: cada clique no WhatsApp avisa o Google Tag / Meta Pixel,
+// se eles estiverem instalados (nada é carregado aqui). Evento: "whatsapp_click".
+$$('[data-wa]').forEach(a => a.addEventListener('click', () => {
+  const local = (a.closest('[id]') || {}).id || 'site';
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({ event: 'whatsapp_click', local });
+  if (typeof window.gtag === 'function') window.gtag('event', 'generate_lead', { method: 'whatsapp', local });
+  if (typeof window.fbq === 'function') window.fbq('track', 'Contact', { method: 'whatsapp' });
+}));
 
 /* ---------- Agenda (vem do painel) ---------- */
 const DIAS = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];

@@ -83,11 +83,59 @@ async function tooManyTries(env, ip) {
   return { n, k, blocked: n >= 8 };
 }
 
+/* ---------- SEO: domínio oficial, agenda no HTML e noindex em endereços de teste ---------- */
+const CANON = 'www.deividcarvalho.com.br';           // endereço oficial (o Google indexa só este)
+const DIAS = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
+const STATUS_TXT = { confirmado: 'CONFIRMADO', 'a-confirmar': 'A CONFIRMAR', esgotado: 'DATA FECHADA' };
+const escHtml = s => String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+
+// Linha da agenda já pronta no HTML (o Google lê as datas sem precisar rodar JavaScript)
+function agendaItemHtml(d) {
+  const [ano, mes, dia] = d.data.split('-').map(Number);
+  const wd = DIAS[new Date(Date.UTC(ano, mes - 1, dia)).getUTCDay()];
+  const evs = (d.eventos || []).map(e => `<div>${escHtml(e.nome)}${e.periodo ? `<em>${escHtml(e.periodo)}</em>` : ''}</div>`).join('');
+  const pad = n => String(n).padStart(2, '0');
+  return `<li class="arow"><div class="arow__date">${pad(dia)}.${pad(mes)}<small>${escHtml(wd)}</small></div>` +
+    `<div class="arow__ev">${evs}</div><span class="status">${STATUS_TXT[d.status] || 'CONFIRMADO'}</span></li>`;
+}
+
+// Página inicial: injeta a agenda atual (datas futuras, horário de Brasília) no HTML
+async function paginaInicial(res, env) {
+  if (!(res.headers.get('content-type') || '').includes('text/html')) return res;
+  const hoje = new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);
+  const saved = await env.AGENDA_KV.get(KEY, 'json');
+  const lista = (saved || AGENDA_INICIAL).filter(d => d.data >= hoje).sort((a, b) => a.data.localeCompare(b.data));
+  const html = lista.length
+    ? lista.map(agendaItemHtml).join('')
+    : '<li class="arow"><div class="arow__ev" style="grid-column:1/-1"><div>Agenda em atualização. Consulte sua data pelo WhatsApp.</div></div></li>';
+  const out = new HTMLRewriter().on('#agendaList', { element(el) { el.setInnerContent(html, { html: true }); } }).transform(res);
+  const headers = new Headers(out.headers);
+  headers.set('cache-control', 'public, max-age=0, must-revalidate');
+  return new Response(out.body, { status: out.status, headers });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const { pathname } = url;
     const method = request.method;
+
+    // domínio sem "www" vai para o endereço oficial (301: o Google junta os dois)
+    if (url.hostname === 'deividcarvalho.com.br') {
+      return Response.redirect(`https://${CANON}${pathname}${url.search}`, 301);
+    }
+    const resp = await handle(request, env, url, pathname, method);
+    // endereços de teste (workers.dev, prévias) não devem aparecer no Google
+    if (url.hostname !== CANON && !url.hostname.startsWith('localhost') && !url.hostname.startsWith('127.')) {
+      const r = new Response(resp.body, resp);
+      r.headers.set('x-robots-tag', 'noindex, nofollow');
+      return r;
+    }
+    return resp;
+  },
+};
+
+async function handle(request, env, url, pathname, method) {
 
     if (pathname === '/api/agenda' && method === 'GET') {
       const saved = await env.AGENDA_KV.get(KEY, 'json');
@@ -125,6 +173,7 @@ export default {
 
     // todo o resto: arquivos do site
     const res = await env.ASSETS.fetch(request);
+    if (pathname === '/' || pathname === '/index.html') return paginaInicial(res, env);
     if (pathname.startsWith('/admin')) {
       const r = new Response(res.body, res);
       r.headers.set('x-robots-tag', 'noindex, nofollow');
@@ -132,5 +181,4 @@ export default {
       return r;
     }
     return res;
-  },
-};
+}
