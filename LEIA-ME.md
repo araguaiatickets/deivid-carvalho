@@ -19,27 +19,22 @@ Datas que já passaram somem do site sozinhas.
 
 ## Publicar (GitHub + Cloudflare)
 
-Código: github.com/araguaiatickets/deivid-carvalho
-Cloudflare: conta marquezzpages, Worker **dj-deivid-carvalho**.
-O KV da agenda já foi criado (dj-deivid-carvalho-agenda) e o id já está no `wrangler.jsonc`.
+- **Código-fonte:** github.com/araguaiatickets/deivid-carvalho (é aqui que se edita)
+- **Cloudflare:** conta marquezzpages, Worker **dj-deivid-carvalho**, KV `dj-deivid-carvalho-agenda`
+- **Domínio:** deividcarvalho.com.br e www.deividcarvalho.com.br (DNS: cameron / sreeni .ns.cloudflare.com)
 
-**Opção A, pelo painel (padrão GitHub → Cloudflare):**
-Workers & Pages → Create → Import a repository → escolha `deivid-carvalho`.
-Deploy command: `npx wrangler deploy` (build command em branco). A cada push no GitHub, o site atualiza sozinho.
+O Worker tem um build (Workers Builds) cujo comando de deploy busca a versão mais nova deste repositório:
 
-**Opção B, pelo terminal (dentro desta pasta):**
-
-```bash
-npx wrangler login
-npx wrangler deploy
+```
+rm -rf /tmp/site && git clone --depth 1 https://github.com/araguaiatickets/deivid-carvalho.git /tmp/site && cd /tmp/site && npx wrangler deploy
 ```
 
-**Nos dois casos, defina a senha do painel:**
-Workers & Pages → dj-deivid-carvalho → Settings → Variables and Secrets → Add →
-tipo *Secret*, nome `ADMIN_PASSWORD`, valor = a senha do DJ.
-(ou no terminal: `npx wrangler secret put ADMIN_PASSWORD`)
+Para publicar uma mudança: envie para a branch `main` daqui e rode o build
+(Cloudflare → dj-deivid-carvalho → Implantações → Implantar / "Retry build", ou pela API).
+O repositório `marquezzpages/dj-deivid-carvalho` foi criado pelo Cloudflare só como ponte; não precisa editar nele.
 
-Depois, ligue o domínio em Settings → Domains & Routes.
+**Senha do painel:** Workers & Pages → dj-deivid-carvalho → Settings → Variables and Secrets →
+tipo *Secret*, nome `ADMIN_PASSWORD`.
 
 ## Como o DJ usa o painel
 
